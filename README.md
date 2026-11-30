@@ -6,6 +6,7 @@
 
 - **Read mode** shows every answer.
 - **Practice mode** hides answers until you reveal them.
+- **Quiz:** 25 multiple-choice questions with instant feedback at https://sharmaniya450-tech.github.io/pakka-plan-interview-prep/quiz.html
 - Tick **Practiced** on each question to fill the seat-row progress bar. Progress is saved in your browser only.
 
 ## Editing

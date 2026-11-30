@@ -68,6 +68,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 500 14px/1 var(--f-body); padding: 10px 14px; border-radius: 10px; cursor: pointer; }
 .btn:hover { border-color: var(--muted); }
+a.btn { text-decoration: none; display: inline-block; }
+.btn-quiz { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn-quiz:hover { border-color: var(--accent); filter: brightness(1.06); }
 button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* Progress seat row */
@@ -173,6 +176,7 @@ footer .wrap { padding-block: 22px 32px; font-size: 13px; color: var(--muted); }
       <button type="button" id="mode-practice" aria-pressed="false">Practice</button>
     </div>
     <button type="button" class="btn" id="reset">Clear progress</button>
+    <a class="btn btn-quiz" href="quiz.html">Take the 25-question quiz</a>
   </div>
 </div>
 
