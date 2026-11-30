@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pakka Plan Interview Prep</title>
+<meta name="description" content="68 design-interview questions about the Pakka Plan group-booking case study, with model answers and a practice mode.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a header band, then a sticky toolbar, then a section rail (left) beside a single column of question cards.
+   Progress is drawn as a cinema seat row that fills green as questions are practiced. */
+:root {
+  --paper: #F4F5F8; --surface: #FFFFFF; --ink: #1C1E2B; --muted: #5C6072; --line: #E1E3EA;
+  --accent: #D8324A; --accent-soft: #FCE8EB; --accent-ink: #FFFFFF;
+  --ok: #1E9E3B; --ok-soft: #E2F4E6; --seat: #FFFFFF; --seat-line: #B9BDCB;
+  --band: #23263A; --band-ink: #F2F3F8; --band-muted: #B4B8CC;
+  --f-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --r: 12px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #111219; --surface: #1A1C26; --ink: #ECEDF3; --muted: #A2A6B8; --line: #2D3040;
+    --accent: #F25A70; --accent-soft: #3B1D26; --accent-ink: #1A0A0E;
+    --ok: #41C760; --ok-soft: #15301D; --seat: #1A1C26; --seat-line: #4A4E62;
+    --band: #0B0C12; --band-ink: #F2F3F8; --band-muted: #9EA2B6;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #111219; --surface: #1A1C26; --ink: #ECEDF3; --muted: #A2A6B8; --line: #2D3040;
+  --accent: #F25A70; --accent-soft: #3B1D26; --accent-ink: #1A0A0E;
+  --ok: #41C760; --ok-soft: #15301D; --seat: #1A1C26; --seat-line: #4A4E62;
+  --band: #0B0C12; --band-ink: #F2F3F8; --band-muted: #9EA2B6;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--f-body); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* Header band */
+.band { background: var(--band); color: var(--band-ink); padding-top: env(safe-area-inset-top, 0px); }
+.band .wrap { padding-block: 48px 36px; display: grid; gap: 18px; }
+.eyebrow { font: 600 12px/1 var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--band-muted); }
+.eyebrow b { color: #FF8A9B; font-weight: 600; }
+h1 { margin: 0; font: 700 clamp(34px, 6vw, 56px)/1.02 var(--f-display); letter-spacing: -.02em; text-wrap: balance; }
+.lede { margin: 0; max-width: 62ch; color: var(--band-muted); font-size: 17px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.fact { display: inline-flex; align-items: baseline; gap: 8px; padding: 7px 12px; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; font-size: 13px; color: var(--band-muted); }
+.fact strong { font: 600 15px/1 var(--f-display); color: var(--band-ink); font-variant-numeric: tabular-nums; }
+
+/* Toolbar */
+.toolbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--band); }
+.toolbar .wrap { padding-block: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.search { flex: 1 1 220px; min-width: 0; display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; }
+.search svg { flex: none; color: var(--muted); }
+.search input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink); font: 400 15px/1 var(--f-body); padding: 11px 0; outline: none; }
+.search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.seg { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+.seg button { border: 0; background: transparent; color: var(--muted); font: 500 14px/1 var(--f-body); padding: 9px 14px; border-radius: 7px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 500 14px/1 var(--f-body); padding: 10px 14px; border-radius: 10px; cursor: pointer; }
+.btn:hover { border-color: var(--muted); }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Progress seat row */
+.progress { display: grid; gap: 8px; padding-block: 20px 4px; }
+.progress-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+.progress-head strong { color: var(--ink); font: 600 16px/1 var(--f-display); font-variant-numeric: tabular-nums; }
+.screen { height: 4px; border-radius: 0 0 50% 50% / 0 0 100% 100%; background: linear-gradient(90deg, transparent, var(--seat-line), transparent); margin-bottom: 4px; }
+.seats { display: flex; flex-wrap: wrap; gap: 4px; }
+.seat { display: inline-block; flex: none; width: 12px; height: 11px; border-radius: 3px 3px 2px 2px; border: 1.5px solid var(--seat-line); background: var(--seat); transition: background .2s, border-color .2s; }
+.seat.on { background: var(--ok); border-color: var(--ok); }
+.seat.gap { margin-right: 8px; }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Main grid */
+.main { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 40px; padding-block: 28px 64px; }
+@media (max-width: 860px) { .main { grid-template-columns: minmax(0, 1fr); gap: 20px; } .rail { position: static !important; } .rail ol { display: flex; overflow-x: auto; gap: 6px; padding-bottom: 6px; } .rail li a { white-space: nowrap; } .rail .mini { display: none; } }
+.rail { position: sticky; top: 84px; align-self: start; }
+.rail h2 { margin: 0 0 10px; font: 600 12px/1 var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.rail ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.rail a { display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 14px; }
+.rail a:hover { background: var(--surface); }
+.rail a.active { background: var(--surface); box-shadow: inset 2px 0 0 var(--accent); }
+.rail .num { font: 500 12px/1 var(--f-mono); color: var(--muted); }
+.rail .count { font: 500 12px/1 var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.rail .count.done { color: var(--ok); }
+
+.content { min-width: 0; display: grid; gap: 48px; }
+.rail, .content > *, section.sec > *, article.q > * { min-width: 0; }
+.howto { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 20px 22px; }
+.howto h2 { margin: 0 0 8px; font: 600 18px/1.3 var(--f-display); }
+.howto p { margin: 0 0 10px; color: var(--muted); max-width: 68ch; }
+.howto ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+
+section.sec { display: grid; gap: 14px; }
+.sec-head { display: flex; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+.sec-head .idx { font: 500 13px/1 var(--f-mono); color: var(--accent); }
+.sec-head h2 { margin: 0; font: 600 clamp(22px, 3vw, 28px)/1.2 var(--f-display); letter-spacing: -.01em; text-wrap: balance; }
+.sec-head .sc { margin-left: auto; font: 500 12px/1 var(--f-mono); color: var(--muted); white-space: nowrap; }
+
+article.q { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 20px 14px; display: grid; gap: 10px; transition: border-color .2s; }
+article.q.done { border-color: color-mix(in srgb, var(--ok) 45%, var(--line)); }
+.q-head { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.q-num { font: 500 13px/1.5 var(--f-mono); color: var(--accent); }
+.q-head h3 { margin: 0; font: 600 18px/1.4 var(--f-display); text-wrap: balance; }
+.answer { padding-left: 52px; color: var(--ink); max-width: calc(68ch + 52px); }
+.answer p { margin: 0 0 10px; }
+.answer p:last-child { margin-bottom: 0; }
+.answer ul { margin: 0; padding-left: 18px; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; margin: 6px 0 4px; }
+table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { font: 600 12px/1.3 var(--f-body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--paper); }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:first-child td { background: var(--accent-soft); }
+.reveal { justify-self: start; margin-left: 52px; border: 1px dashed var(--seat-line); background: transparent; color: var(--ink); font: 500 14px/1 var(--f-body); padding: 10px 14px; border-radius: 10px; cursor: pointer; }
+.reveal:hover { border-color: var(--accent); color: var(--accent); }
+.q-foot { display: flex; justify-content: flex-end; }
+.mark { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); cursor: pointer; user-select: none; padding: 4px 2px; }
+.mark input { appearance: none; width: 18px; height: 16px; margin: 0; border-radius: 4px 4px 3px 3px; border: 1.5px solid var(--seat-line); background: var(--seat); cursor: pointer; display: grid; place-content: center; }
+.mark input:checked { background: var(--ok); border-color: var(--ok); }
+.mark input:checked::after { content: ""; width: 8px; height: 4px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg) translateY(-1px); }
+.mark input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.empty { padding: 28px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: var(--r); }
+mark { background: var(--accent-soft); color: inherit; border-radius: 3px; padding: 0 2px; }
+footer { border-top: 1px solid var(--line); }
+footer .wrap { padding-block: 22px 32px; font-size: 13px; color: var(--muted); }
+@media (max-width: 560px) {
+  .answer, .reveal { padding-left: 0; margin-left: 0; }
+  .q-head { grid-template-columns: 1fr; gap: 2px; }
+  article.q { padding: 16px; }
+  .band .wrap { padding-block: 32px 26px; }
+}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="eyebrow">Product Designer take-home · <b>Pakka Plan</b> for BookMyShow</div>
+    <h1>Pakka Plan interview prep</h1>
+    <p class="lede">68 questions a design interviewer is likely to ask about the case study, from the brief to the final prototype, each with a model answer. Read them once, then practise saying them in your own words.</p>
+    <div class="facts" aria-label="Numbers to know">
+      <span class="fact"><strong>20</strong> survey responses</span>
+      <span class="fact"><strong>80%</strong> one person books</span>
+      <span class="fact"><strong>70% vs 20%</strong> deciding vs paying</span>
+      <span class="fact"><strong>65%</strong> hate reminding</span>
+      <span class="fact"><strong>87 / 75 / 54</strong> concept scores</span>
+      <span class="fact"><strong>₹455</strong> all-in per seat</span>
+      <span class="fact"><strong>30 min</strong> hold</span>
+      <span class="fact"><strong>&lt;60% · &gt;3 h</strong> eligible shows</span>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <label class="search" for="q-search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q-search" type="search" placeholder="Search questions and answers" autocomplete="off">
+    </label>
+    <div class="seg" role="group" aria-label="Mode">
+      <button type="button" id="mode-read" aria-pressed="true">Read</button>
+      <button type="button" id="mode-practice" aria-pressed="false">Practice</button>
+    </div>
+    <button type="button" class="btn" id="reset">Clear progress</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="progress" aria-live="polite">
+    <div class="progress-head">
+      <span><strong id="done-count">0</strong> of <span id="total-count">68</span> practiced</span>
+      <span class="legend"><span><i class="seat" aria-hidden="true"></i>To practise</span><span><i class="seat on" aria-hidden="true"></i>Practiced</span></span>
+    </div>
+    <div class="screen" aria-hidden="true"></div>
+    <div class="seats" id="seats" aria-hidden="true"></div>
+  </div>
+
+  <div class="main">
+    <nav class="rail" aria-label="Sections">
+      <h2>Sections</h2>
+      <ol id="rail"></ol>
+    </nav>
+    <main class="content" id="content">
+      <section class="howto" id="howto"><h2>How to use this</h2><div id="intro"></div></section>
+    </main>
+  </div>
+</div>
+
+<footer><div class="wrap">Built from the Pakka Plan case study (a 48-hour Product Designer take-home). Survey figures are from 20 responses and are directional.</div></footer>
+
+<script>
+const DATA = {"intro": "<p>These are 68 questions a design-lead interviewer is likely to ask about the Pakka Plan take-home, in the order the work happened, each with a model answer in your own voice. Read the answers aloud once, then put them in your own words: the numbers and the reasons matter more than the exact phrasing.<\/p><ul><li><strong>Answer shape:<\/strong> lead with the decision, give the evidence (a survey number or a constraint from the brief), then name what you rejected and why.<\/li><li><strong>Numbers to know by heart:<\/strong> 20 survey responses; 80% one person books for everyone; 70% delay is deciding vs 20% paying; 65% say reminding is the worst part; 70% want seats together; scores 87 / 75 / 54; ₹455 all-in; 30-minute hold; 3–6 seats; under 60% sold and more than 3 hours away.<\/li><li><strong>Be honest about limits:<\/strong> n = 20 is directional, and six assumptions (A1–A6) are untested. Interviewers trust a designer who names their own gaps.<\/li><\/ul>", "sections": [{"n": 1, "title": "Opening and the brief", "qs": [{"n": 1, "q": "Walk me through the assignment in two minutes.", "a": "<p>The brief was a complaint from Rohan, 21: every time his group plans a movie, one person pays ₹2,500–3,000 upfront so they don't lose seats, then spends days chasing friends for money. If they wait for everyone first, the good seats go. I researched it with a 20-person survey, found that the delay comes from friends <em>deciding<\/em> (70%), not paying (20%), and designed Pakka Plan. Friends say \"I'm in\" for free, the organiser pays only their own seat to hold the rest for 30 minutes, and each friend pays their own seat by a web link. I explored three serious directions, scored them, and built a design system, a clickable prototype, a flows-and-states map and an 18-slide case study.<\/p>"}, {"n": 2, "q": "What did the brief actually ask for, and what were the constraints?", "a": "<p>Think like a BookMyShow employee: protect revenue, theatre inventory and against fraud. The brief warned that \"free unlimited seat holds could hurt revenue or invite inventory abuse\". It had to be realistic and shippable, with no wallet, chat or social network inside BookMyShow, and it asked me to go deep on one flow rather than wide on many. It also said keep BookMyShow's visual DNA, but substance over polish.<\/p>"}, {"n": 3, "q": "How did you read the complaint? What's the real problem underneath it?", "a": "<p>Rohan names three pains: fronting the money, chasing people, and losing seats if he waits. I treated those as hypotheses, not facts. The survey showed the money itself is minor (only 20% struggle to arrange it). The real pain is his <em>role<\/em>: he becomes planner, payer and debt collector at once. And the delay happens while friends decide, not while they pay. So the problem isn't \"split the bill\", it's \"lock seats early without making one person the banker\".<\/p>"}, {"n": 4, "q": "How did you plan 48 hours?", "a": "<p>Roughly: first quarter on research and synthesis (survey, journey, needs), second on ideation and lo-fi directions with scoring, third on the design system and hi-fi prototype, last on edge cases, flows, and the case-study deck. I deliberately went deep on one flow (organiser + friend) and covered the rest as states and edge cases instead of more screens.<\/p>"}, {"n": 5, "q": "Who is the user? Why design for the organiser first?", "a": "<p>There are two users: the organiser and the invited friends. 80% of groups have one person who books for everyone, so the organiser is the bottleneck and carries the pain. But a solution only works if friends act, so the friend flow had to be near-zero effort: a WhatsApp link, no app, OTP + UPI.<\/p>"}, {"n": 6, "q": "How did you think as a BookMyShow employee, not just a user advocate?", "a": "<p>Every decision had a business test: does this create a real ticket sale, does it tie up inventory without money, and can it be abused? That's why a hold only starts after the organiser pays a real ticket, why it's limited to shows under 60% sold and more than 3 hours away, and why theatres set a per-show cap on unpaid held seats.<\/p>"}]}, {"n": 2, "title": "Research", "qs": [{"n": 7, "q": "What was your research method?", "a": "<p>Five steps, each with an artefact: I broke the complaint into its claims; looked at 4+ analogous situations (cinema group booking, gaming lobby \"ready\" checks, IRCTC Tatkal, railway RAC, airline holds); reviewed 10+ secondary references, including BookMyShow's own app, which I captured from my phone; ran a 20-person survey; and ran 5 usability tests on a lo-fi Figma flow.<\/p>"}, {"n": 8, "q": "Why a survey and not interviews, given you had 48 hours?", "a": "<p>I needed to know <em>how common<\/em> each part of the complaint was before choosing what to solve, and a survey gets that fastest. Interviews explain <em>why<\/em>, so I used the survey to recruit for them: 80% of respondents agreed to a follow-up conversation. The survey sized the problem; the interviews and usability tests are where the why comes from.<\/p>"}, {"n": 9, "q": "How did you design the survey questions?", "a": "<p>As a funnel: context (how often they go in groups) → current behaviour (who books, how payment works) → how often it goes wrong (delays, lost seats, giving up) → causes from the organiser's side → causes from the invitee's side → priorities → one open story → consent for follow-up. I asked about past behaviour (\"what usually happens\", \"have you ever\") rather than opinions about a future product, because people predict their own behaviour badly.<\/p>"}, {"n": 10, "q": "Why did you ask the organiser and invitee questions separately?", "a": "<p>Because they want opposite things. The organiser wants commitment early; the invitee wants to wait. Q4 and Q7 asked about organiser pain, Q8 asked \"what makes <em>you<\/em> delay confirming\". That gave both halves of the empathy map and exposed the core tension the design had to resolve.<\/p>"}, {"n": 11, "q": "How did you avoid leading questions or bias?", "a": "<p>Multi-select for causes, because real delays rarely have one reason. Escape options like \"I haven't experienced this\" and \"Not sure\" so people don't invent answers. Neutral wording that doesn't mention a solution. And I didn't ask \"would you use a group booking feature\", because everyone says yes to that.<\/p>"}, {"n": 12, "q": "What did the survey tell you? Give me the three most important numbers.", "a": "<p>80% say one person books for everyone. 70% say the delay is people deciding whether to come, versus 20% who delay paying. 65% of those who paid upfront say reminding people is the worst part, versus 20% who struggle to arrange the money. Together: the pain is the organiser's role, and the delay is in deciding.<\/p>"}, {"n": 13, "q": "Did anything surprise you?", "a": "<p>That money wasn't the problem. I expected \"fronting ₹3,000\" to dominate, but arranging the money was only 20%. That changed the solution from \"split the bill\" to \"lock seats early and hand off the chasing\". It's also why Smart Split, which only fixes collection, lost.<\/p>"}, {"n": 14, "q": "n = 20 is small. Why should I trust it?", "a": "<p>You shouldn't treat it as proof, and I don't. It's directional: it told me where to look and which hypotheses to drop. The gaps were large (70% vs 20%), so the direction is unlikely to flip with more data. The real validation is the next step: interviews with the people who opted in, usability tests on the hi-fi prototype, and an A/B pilot.<\/p>"}, {"n": 15, "q": "What did the 5 usability tests change?", "a": "<p>They were on a lo-fi Figma flow and checked comprehension, mainly whether people understood when seats are actually held. The hi-fi screens were then held to three questions every screen must answer: \"Are my seats locked right now?\", \"Exactly how much will I pay?\" and \"What happens when the timer hits zero?\". (Add one or two specific things a tester got wrong; concrete examples land far better than a summary.)<\/p>"}]}, {"n": 3, "title": "Synthesis", "qs": [{"n": 16, "q": "Walk me through the user journey you mapped.", "a": "<p>Five stages for the organiser: Suggest → Wait → Book → Chase → Watch. Mood dips at Wait (seats might go), Book (he fronts everyone's money) and Chase (days of reminders). The dips told me where to intervene: shorten the Wait without forcing Book early, and remove Chase entirely.<\/p>"}, {"n": 17, "q": "What's in the empathy map, and what are the inference points?", "a": "<p>Thinks: \"if we wait, the good seats go\". Behaviour: books for everyone, collects later, sends reminders. The two inference points: the pain is his role, not the money; and the delay is in deciding, not paying. Those two lines drove every later decision.<\/p>"}, {"n": 18, "q": "What were your hypotheses, and which did the survey break?", "a": "<p>I wrote seven (H1–H7) before seeing the data, things like \"one person usually books for everyone\" and \"delay comes from deciding, not paying\". Six were validated. H7, \"friends want to commit before paying\", was only partly supported: 35% won't pay until the plan is final, and 50% are unsure they can make it. That's why \"I'm in\" is free but doesn't hold a seat, rather than a stronger soft commitment.<\/p>"}, {"n": 19, "q": "What's the difference between your hypotheses and your assumptions?", "a": "<p>Hypotheses were about user behaviour and the survey could test them. Assumptions (A1–A6) are things the survey can't answer: can groups pay within ~30 minutes, will friends pay through a browser link with OTP, will theatres accept 30-minute holds, can BookMyShow confirm seats one by one inside a hold, will friends accept seats assigned in payment order, and does it add bookings rather than just moving them. I listed each with how to test it.<\/p>"}, {"n": 20, "q": "What were the needs, and how did you rank them?", "a": "<p>Six needs, ranked by survey evidence. High: N1 lock good seats together early (70% rank it first), N5 commit before paying (70% delay is deciding), N2 hand off paying and reminding (65%). Medium: N3 see who's in and who has paid (35%). Low: N4 not front the whole amount (20%). Assumed: N6 pay without installing the app. Ranking by evidence stopped me over-designing for the money problem.<\/p>"}, {"n": 21, "q": "What was your problem statement?", "a": "<p>The organiser must choose between losing good seats and becoming the group's banker, because friends commit at different times and only one person can book and pay. The How Might We: let the organiser lock seats early while each friend commits and pays on their own timeline, without holding unpaid seats so long that theatres lose out.<\/p>"}]}, {"n": 4, "title": "Ideation and decisions", "qs": [{"n": 22, "q": "How did you generate ideas?", "a": "<p>A narrowing funnel: 30 analogies → 20 raw ideas → 5 directions → 3 philosophies → 1 concept. Four analogies shaped the final design: cinema group booking, the gaming lobby \"ready\" check (staged commitment), IRCTC Tatkal (a fixed quota) and railway RAC (being honest about partial certainty). Airline holds inspired the time-boxed hold.<\/p>"}, {"n": 23, "q": "What concepts did you explore before converging?", "a": "<p>Six lo-fi concepts first, then I cut to the three that represent different philosophies:<\/p><div class=\"table-wrap\"><table><thead><tr><th>Concept<\/th><th>Philosophy<\/th><th>Verdict<\/th><th>Why<\/th><\/tr><\/thead><tbody><tr><td>Pakka Plan<\/td><td>Share the commitment<\/td><td>Chosen (87)<\/td><td>Hits the high-priority needs; every payment is a normal ticket sale<\/td><\/tr><tr><td>Smart Split<\/td><td>Fix the collection<\/td><td>Rejected (75)<\/td><td>Only fixes chasing; Rohan still fronts ₹2,500–3,000; BookMyShow would move money between users<\/td><\/tr><tr><td>Group Tatkal<\/td><td>Sell the scarcity<\/td><td>Rejected (54)<\/td><td>Charges users more and doesn't touch the real delay, which is deciding<\/td><\/tr><tr><td>Hold &amp; Split<\/td><td>Paid hold fee<\/td><td>Rejected, mechanics merged in<\/td><td>No evidence anyone pays a ₹20/seat fee; it charges the wrong person<\/td><\/tr><tr><td>Group Commit (UPI block)<\/td><td>Reserve money, charge later<\/td><td>Parked for phase 2<\/td><td>Depends on bank support; users confuse \"blocked\" with \"paid\"<\/td><\/tr><tr><td>Anyone can start it<\/td><td>First payer starts the hold<\/td><td>Rejected<\/td><td>Organiser loses control; harder to explain; more fraud surface<\/td><\/tr><tr><td>Pay Together<\/td><td>Refund the organiser as friends pay<\/td><td>Rejected<\/td><td>One booking = one ticket QR, so splitting it is a backend rewrite; refunds take days<\/td><\/tr><\/tbody><\/table><\/div>"}, {"n": 24, "q": "Why did Smart Split lose? It's simpler.", "a": "<p>It's the obvious answer, and it scored second. But it only solves collection. Rohan still pays ₹2,500–3,000 upfront, which is the heart of his complaint, and it doesn't touch the bigger problem: the delay while friends decide. It also needs BookMyShow to move money between users, which adds regulatory complexity.<\/p>"}, {"n": 25, "q": "Why no hold fee? It would stop abuse.", "a": "<p>There was no evidence anyone would pay it, and it lands on the wrong person: for six seats, the organiser pays ₹120 before buying a single ticket. The organiser's own paid ticket does the same job better: abusing a hold costs a real ticket, and that ticket is revenue, not a fee.<\/p>"}, {"n": 26, "q": "Why not use UPI one-time block, like IPO applications? It guarantees the money.", "a": "<p>It's the strongest money guarantee, so I parked it rather than dropped it. But it depends on bank and payment-provider support for this use case, users confuse \"blocked\" with \"paid\", and seats aren't protected while you wait for everyone to block. Good phase-2 candidate.<\/p>"}, {"n": 27, "q": "How did you score the concepts? Isn't a weighted score just your opinion in numbers?", "a": "<p>Partly, and I say so. But the weights came from the research, not my taste: criteria like locking seats early, commit-before-pay, handing off chasing, effort for friends, inventory risk, fraud surface, feasibility and clarity, weighted by how strongly the survey backed each need. The value is that it forces trade-offs into the open. Pakka Plan scored 87, Smart Split 75, Group Tatkal 54.<\/p>"}, {"n": 28, "q": "What did you keep, drop and park?", "a": "<p>Kept: a shared hold, a free \"I'm in\", the organiser's ticket starting the hold, pay-your-own by link, seats filling outward, a per-show cap. Dropped: the ₹20 hold fee, a wallet balance, refunding the organiser, a Tatkal surcharge. Parked: UPI block.<\/p>"}, {"n": 29, "q": "What constraint from outside design shaped the solution most?", "a": "<p>UPI rules. Person-to-person UPI collect requests ended on 1 October 2025, so friends can't request money from each other through UPI. BookMyShow, as a merchant, still can. That made \"each friend pays BookMyShow directly for their own ticket\" both the cleanest and the most compliant option.<\/p>"}]}, {"n": 5, "title": "The solution and UI decisions", "qs": [{"n": 30, "q": "Explain Pakka Plan in one breath.", "a": "<p>Rohan picks 3–6 seats in one row and shares the plan on WhatsApp; friends tap \"I'm in\" for free; when he's ready he pays ₹455 for his own seat, which holds the rest for 30 minutes; each friend pays their own seat by a web link with OTP and UPI and gets their own ticket; seats fill outward from Rohan, and unpaid seats at the end are released at the deadline with no charge.<\/p>"}, {"n": 31, "q": "Why does \"I'm in\" hold nothing?", "a": "<p>Because a free hold is exactly what the brief warned against: it ties up inventory with no money. \"I'm in\" solves the real delay, deciding, by giving friends a zero-cost way to commit. The seat is only held once real money (the organiser's ticket) is on the table.<\/p>"}, {"n": 32, "q": "Why is the organiser's ticket the trigger for the hold?", "a": "<p>It makes holding accountable. A hold costs a real, non-free ticket, so nobody holds seats casually or abusively, and BookMyShow already has a sale before any seat is tied up. It also matches behaviour: the organiser is already the one most committed.<\/p>"}, {"n": 33, "q": "Why do seats fill outward from the organiser?", "a": "<p>So the group always sits together. Seats are assigned in payment order, next to the organiser, which means unpaid seats are always at the far end of the row. Releasing them never leaves a gap in the middle of the group. The trade-off: friends can't pick their exact seat, which is assumption A5 to test.<\/p>"}, {"n": 34, "q": "Why 30 minutes? Why 3–6 seats? Why one row?", "a": "<p>30 minutes is long enough for a group that has already said \"I'm in\" to pay on UPI, and short enough for theatres to accept; it's assumption A1/A3, with 10 minutes as a fallback if theatres push back. 3–6 covers typical friend groups while limiting how much inventory one plan ties up. One row keeps the \"sit together\" promise simple and makes outward filling possible.<\/p>"}, {"n": 35, "q": "Why a mobile-web link for friends instead of the app?", "a": "<p>The invite arrives on WhatsApp, and requiring an app install would kill conversion for the friend who's only half-interested. A browser page with phone OTP and UPI is the least effort that still verifies a real person. This is need N6, which is still an assumption (A2).<\/p>"}, {"n": 36, "q": "How did you make the money clear?", "a": "<p>Every payment screen shows one all-in number, ₹455, with the split in brackets (₹400 ticket + ₹55 fees), so nobody sees a surprise at checkout. Copy rules: plain words like held, released, refunded and \"not charged\" for anything about money or seats; the fun \"Pakka Plan\" name only on headers and celebrations.<\/p>"}, {"n": 37, "q": "Why a clock time instead of a countdown timer?", "a": "<p>A ticking timer creates anxiety and reads like fake urgency. \"Held until 6:40 PM\" is calm and easier to plan around. A live countdown appears only in the last 5 minutes, when it's actually useful.<\/p>"}, {"n": 38, "q": "Which UX principles guided the design?", "a": "<p>Jakob's law: reuse BookMyShow's seat map, seat colours and ticket card, WhatsApp sharing and a standard UPI flow. Hick's law: one primary action per screen, UPI preselected. Commitment and consistency: a free \"I'm in\" before the bigger step of paying. Tesler's law: the system absorbs the complexity (holds, release, refunds). Postel's law: a grace period instead of rejecting a late payment. Peak-end: a celebration when the plan is complete and the ticket card sliding in at the end.<\/p>"}, {"n": 39, "q": "What did the organiser and friend each see? Walk me through the key screens.", "a": "<p>Organiser: seat layout with a \"Make it a Pakka Plan\" bar → plan page showing who's in, with \"seats not held yet\" → \"Lock &amp; pay for mine\" → a live tracker with the seat strip filling outward → settled, with a celebration. Friend: the WhatsApp link preview → landing page with \"I'm in\" → \"Seat held until 6:40 PM · ₹455 all-in\" with \"Claim &amp; pay\" → OTP → UPI → her own ticket.<\/p>"}, {"n": 40, "q": "How did you handle privacy?", "a": "<p>Friends see first names only, never phone numbers, in line with India's DPDP Act. The phone number is used only to verify the person and issue their ticket.<\/p>"}]}, {"n": 6, "title": "Edge cases, trust and risk", "qs": [{"n": 41, "q": "What happens when a friend doesn't pay?", "a": "<p>Ten minutes before the deadline, the organiser is warned and can cover the remaining seats (₹910 for two in the demo). If he doesn't, unpaid seats are released back to public sale at the deadline, and nobody is charged for them. Because seats fill outward, the released seats are always at the end of the row, so the group still sits together. In the demo, Karan never pays and G8 is released.<\/p>"}, {"n": 42, "q": "What if someone is mid-payment at the deadline?", "a": "<p>A grace period of up to 10 minutes keeps their seat while the bank confirms. The screen says \"Please don't pay again\", because a double payment is the worst outcome. In the demo, Neha pays in the grace period and gets G7.<\/p>"}, {"n": 43, "q": "What if the payment lands after the seat was released?", "a": "<p>It's refunded automatically to the original UPI method within 3–5 days, and the screen says exactly that. No support ticket needed.<\/p>"}, {"n": 44, "q": "How did you decide which edge cases to design?", "a": "<p>I ranked them by harm, money cases first: double payment, payment after release, the organiser cancelling during the hold, then seat and eligibility cases. The top five are on slide 14; the full ranked table and state diagrams for the plan, each seat and each friend are on the Flows &amp; states page.<\/p>"}, {"n": 45, "q": "How does this not get abused? What stops someone holding seats to block them?", "a": "<p>The principle is: make holding accountable, not cheap or risk-free. A hold costs a real ticket. Holds only run on shows under 60% sold and more than 3 hours away, so they never touch hot inventory. Theatres opt in and set a per-show cap on unpaid held seats (for example 12); only unpaid seats count. One active plan per phone number, and OTP on every friend payment, stop bots and multi-account abuse. If the organiser cancels their ticket, every held seat is released instantly.<\/p>"}, {"n": 46, "q": "What does the user see when Pakka Plan isn't available?", "a": "<p>The bar explains why in plain words, \"Group hold isn't available for fast-filling shows\" or \"Group holds for this show are full right now\", and they can always book normally. I never hide the reason, and I never fake scarcity.<\/p>"}]}, {"n": 7, "title": "Design system and prototype craft", "qs": [{"n": 47, "q": "How did you keep BookMyShow's visual DNA?", "a": "<p>I captured 10 screens from the BookMyShow Android app on my phone and extracted the visual language before building anything: the coral-red accent (#DC354B), the dark navy header (#333545), Roboto, the seat-map conventions and the fee breakdown. Those became tokens and components. I didn't change BookMyShow's colours, which the brief asked for.<\/p>"}, {"n": 48, "q": "You added new seat states. How did you make sure they fit?", "a": "<p>Pakka Plan needs states BookMyShow doesn't have: in group block, held, confirmed and released. I derived them from the existing palette instead of inventing a brand colour: amber for held, blue for in-group, BookMyShow's own green for available and confirmed. Each state is also named in the seat legend and the status chips, so the meaning never depends on colour alone.<\/p>"}, {"n": 49, "q": "How is the design system structured?", "a": "<p>Variables in layers: Primitives (raw colours), Color (semantic aliases such as text/primary or seat/held), Spacing and Radius. Text styles are named by role (Heading, Body, Caption, Price). Components are built in dependency order and bound to the variables, with variants: Seat, Seat Strip, Status Chip, Group Bar (Available, BusyShow, QuotaFull), Person Row, Deadline Pill, OTP Input, Ticket Card and so on, about 25 in all. The prototype uses only instances, so a token change updates every screen.<\/p>"}, {"n": 50, "q": "Why did you build a design system for a 48-hour task? Isn't that over-investing?", "a": "<p>It saved time, it didn't cost it. Around 30 prototype screens share the same seat strip, chips and bars, and they change state constantly. Building them as components with variants meant one fix propagated everywhere, and the states stayed consistent across the organiser and friend flows. I kept it lean: no pixel-perfect cloning, only the components the flows needed.<\/p>"}, {"n": 51, "q": "Tell me about the prototype. What interactions did you prioritise?", "a": "<p>Two flows, organiser and friend, each with a starting point. I used Smart Animate where state change is the message: the seat strip going from not held to held, seats filling outward, and the ticket card sliding in. Overlays for sheets with a 50% scrim. Failure and guardrail screens (busy show, quota full, payment after release) are wired as branches, so a reviewer can see what goes wrong, not only the happy path.<\/p>"}, {"n": 52, "q": "What's on the Flows &amp; states page, and why build it separately from the prototype?", "a": "<p>The prototype shows one story; the flows page shows the logic. It has an end-to-end swimlane, state diagrams for the plan, a seat and a friend, the eligibility decision tree, the ranked edge-case table, the demo timeline and every message users receive. It's what an engineer or PM would build from.<\/p>"}]}, {"n": 8, "title": "Business, metrics and Navi fit", "qs": [{"n": 53, "q": "Why would BookMyShow build this? Why would theatres agree?", "a": "<p>For BookMyShow: every payment is a normal ticket sale with its normal convenience fee, no money passes between users, and plans that never happen today become bookings (60% have avoided organising because of the effort). For theatres: holds only run on shows that are under 60% sold, so it fills seats that would likely go empty, never hot ones, and theatres opt in and set their own cap. Finance says yes because there's no wallet, no float and no refund-the-organiser logic.<\/p>"}, {"n": 54, "q": "How much revenue will it make?", "a": "<p>I deliberately didn't forecast a number, because with 20 survey responses any figure would be invented. Instead the case study proposes a pilot against a control group to measure the real lift. That's a more honest answer than a made-up projection.<\/p>"}, {"n": 55, "q": "How would you measure success?", "a": "<p>The north-star metric is extra confirmed group tickets compared with a control group, which tests assumption A6: does it add bookings rather than move them. Supporting signals: how many plans reach the lock, the share of held seats that get paid versus released, time from lock to fully paid, and friend payment completion on the web link. Guardrails protect theatres and users: unsold inventory on pilot shows, refunds after release, and support contacts.<\/p>"}, {"n": 56, "q": "What would the pilot look like?", "a": "<p>A few opted-in theatres, eligible shows only, A/B against normal checkout. Test the four riskiest assumptions first: can groups pay within ~30 minutes, will friends pay through a browser link, will theatres accept 30-minute holds (with 10 minutes as the fallback), and does it add bookings.<\/p>"}, {"n": 57, "q": "This is a Navi interview. Why does this problem matter to a fintech?", "a": "<p>At its core this is a payments problem: splitting one shared expense into individual, trusted payments without one person acting as the bank. That's exactly Navi's territory. Each friend makes their own UPI payment, so one group booking becomes several UPI transactions. The design principles transfer directly: one all-in number, UPI preselected, no hidden charges, automatic refunds, and clear language about what is held, charged or refunded.<\/p>"}, {"n": 58, "q": "How would you apply this thinking inside Navi's product?", "a": "<p>The same pattern, commit for free, the first payer locks it, everyone pays their own share, unpaid shares release cleanly, works for any group expense with a deadline: trips, event tickets, shared bills. And the same trust rules apply: name the exact amount up front, never fake urgency, and make refunds automatic.<\/p>"}]}, {"n": 9, "title": "Reflection and tough questions", "qs": [{"n": 59, "q": "What would you do differently with more time?", "a": "<p>Run the interviews before ideating, not just recruit for them, so the \"why\" behind the numbers shapes the concepts. Test the hi-fi prototype with real groups over WhatsApp, not just individuals, because the experience is social. And talk to one theatre operations manager about 30-minute holds, since that's the assumption most likely to kill the idea.<\/p>"}, {"n": 60, "q": "What's the weakest part of your solution?", "a": "<p>The organiser still pays first. That's deliberate (it makes holds accountable), but it means Rohan fronts ₹455, and ₹910 more if he covers two friends. The research says the money itself bothers only 20%, so I accepted that trade-off. The second weakness: friends can't choose their exact seat, which I haven't tested.<\/p>"}, {"n": 61, "q": "What's still unvalidated?", "a": "<p>Six assumptions, A1–A6. The four to test first: groups can pay within ~30 minutes, friends will pay through a browser link with OTP, theatres accept 30-minute holds, and it adds bookings rather than shifting them. Also not designed yet: \"Me + 1\", where a friend pays for a second seat.<\/p>"}, {"n": 62, "q": "What if theatres say 30 minutes is too long?", "a": "<p>The design already has a fallback: 10 minutes, paired with the fact that friends have already said \"I'm in\" before the lock, so the hold only covers paying time, not deciding time. That split between deciding and paying is what makes a short hold workable.<\/p>"}, {"n": 63, "q": "Isn't this just Splitwise inside BookMyShow?", "a": "<p>No. Splitwise tracks a debt after someone has already paid. Pakka Plan prevents the debt from existing: nobody pays for anyone else, and each friend buys their own ticket. It also solves the seat problem, which a bill-splitting tool can't.<\/p>"}, {"n": 64, "q": "What if the group is only two people, or eight?", "a": "<p>Two people rarely have the coordination problem, so it's not offered. Above six, one plan would tie up too much inventory and break the one-row promise; the group can make two plans or book normally. Both limits are tunable after the pilot.<\/p>"}, {"n": 65, "q": "You used a real film and poster. The brief said not to.", "a": "<p>Fair point, and I flag it in the case study. I switched to <em>Kabhi Khushi Kabhie Gham<\/em> so the story felt real and Indian for the reviewer. For a shipped version, artwork comes from BookMyShow's licensed catalogue anyway.<\/p>"}, {"n": 66, "q": "If you had to cut the scope in half, what would you keep?", "a": "<p>The core loop: \"I'm in\" → organiser locks by paying → friends pay their own → release at the deadline. Plus the two guardrails that protect theatres: under 60% sold and the per-show cap. I'd cut the grace period and the cover option to phase 2, and handle late payments with a simple automatic refund.<\/p>"}, {"n": 67, "q": "What did you learn about your own process?", "a": "<p>That the strongest decisions came from letting the data overrule my first instinct. I started out thinking this was a money problem; the survey said it was a commitment problem. Writing hypotheses before looking at the data is what made that visible.<\/p>"}, {"n": 68, "q": "Do you have questions for us?", "a": "<p>Have two ready, for example: \"How does Navi decide between solving a problem in-product versus through partnerships, like UPI with merchants?\" and \"How do designers here work with research: is there a research team, or do designers run their own studies?\"<\/p>"}]}]};
+(function () {
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  let done = new Set(store.get("pp-done", []));
+  let mode = store.get("pp-mode", "read");
+  const revealed = new Set();
+  const content = document.getElementById("content");
+  const rail = document.getElementById("rail");
+  const seatsEl = document.getElementById("seats");
+  document.getElementById("intro").innerHTML = DATA.intro;
+
+  const all = [];
+  DATA.sections.forEach(s => {
+    const sec = document.createElement("section");
+    sec.className = "sec"; sec.id = "s" + s.n;
+    sec.innerHTML = `<div class="sec-head"><span class="idx">${String(s.n).padStart(2, "0")}</span><h2>${s.title}</h2><span class="sc" data-sc="${s.n}"></span></div>`;
+    s.qs.forEach(q => {
+      const a = document.createElement("article");
+      a.className = "q"; a.id = "q" + q.n;
+      a.innerHTML = `<div class="q-head"><span class="q-num">Q${q.n}</span><h3>${q.q}</h3></div>
+        <div class="answer">${q.a}</div>
+        <button type="button" class="reveal">Show answer</button>
+        <div class="q-foot"><label class="mark" for="done-${q.n}"><input type="checkbox" id="done-${q.n}"> Practiced</label></div>`;
+      const text = (a.querySelector("h3").textContent + " " + a.querySelector(".answer").textContent).toLowerCase();
+      const cb = a.querySelector("input");
+      cb.checked = done.has(q.n);
+      cb.addEventListener("change", () => { cb.checked ? done.add(q.n) : done.delete(q.n); store.set("pp-done", [...done]); refresh(); });
+      a.querySelector(".reveal").addEventListener("click", () => { revealed.add(q.n); applyMode(); });
+      sec.appendChild(a);
+      all.push({ q, el: a, sec: s.n, text });
+    });
+    content.appendChild(sec);
+    const li = document.createElement("li");
+    li.innerHTML = `<a href="#s${s.n}" data-s="${s.n}"><span class="num">${String(s.n).padStart(2, "0")}</span><span>${s.title}</span><span class="count" data-rc="${s.n}"></span></a>`;
+    rail.appendChild(li);
+    s.qs.forEach((q, i) => { const seat = document.createElement("i"); seat.className = "seat" + (i === s.qs.length - 1 ? " gap" : ""); seat.dataset.n = q.n; seatsEl.appendChild(seat); });
+  });
+  document.getElementById("total-count").textContent = all.length;
+  const empty = document.createElement("p"); empty.className = "empty"; empty.hidden = true; empty.textContent = "No questions match that search. Try a shorter word, such as “hold” or “survey”.";
+  content.appendChild(empty);
+
+  function refresh() {
+    document.getElementById("done-count").textContent = done.size;
+    seatsEl.querySelectorAll(".seat").forEach(s => s.classList.toggle("on", done.has(+s.dataset.n)));
+    all.forEach(o => o.el.classList.toggle("done", done.has(o.q.n)));
+    DATA.sections.forEach(s => {
+      const c = s.qs.filter(q => done.has(q.n)).length, t = s.qs.length;
+      const label = `${c}/${t}`;
+      document.querySelector(`[data-rc="${s.n}"]`).textContent = label;
+      document.querySelector(`[data-rc="${s.n}"]`).classList.toggle("done", c === t);
+      document.querySelector(`[data-sc="${s.n}"]`).textContent = `${t} questions`;
+    });
+  }
+  function applyMode() {
+    document.getElementById("mode-read").setAttribute("aria-pressed", mode === "read");
+    document.getElementById("mode-practice").setAttribute("aria-pressed", mode === "practice");
+    all.forEach(o => {
+      const hide = mode === "practice" && !revealed.has(o.q.n);
+      o.el.querySelector(".answer").hidden = hide;
+      o.el.querySelector(".reveal").hidden = !hide;
+    });
+  }
+  document.getElementById("mode-read").addEventListener("click", () => { mode = "read"; store.set("pp-mode", mode); applyMode(); });
+  document.getElementById("mode-practice").addEventListener("click", () => { mode = "practice"; revealed.clear(); store.set("pp-mode", mode); applyMode(); });
+  const resetBtn = document.getElementById("reset");
+  let armed = false;
+  resetBtn.addEventListener("click", () => {
+    if (!armed) { armed = true; resetBtn.textContent = "Click again to clear"; setTimeout(() => { armed = false; resetBtn.textContent = "Clear progress"; }, 3000); return; }
+    armed = false; resetBtn.textContent = "Clear progress";
+    done = new Set(); store.set("pp-done", []); all.forEach(o => o.el.querySelector("input").checked = false); refresh();
+  });
+
+  const search = document.getElementById("q-search");
+  search.addEventListener("input", () => {
+    const term = search.value.trim().toLowerCase();
+    let shown = 0;
+    all.forEach(o => { const m = !term || o.text.includes(term); o.el.hidden = !m; if (m) shown++; });
+    DATA.sections.forEach(s => { document.getElementById("s" + s.n).hidden = !all.some(o => o.sec === s.n && !o.el.hidden); });
+    document.getElementById("howto").hidden = !!term;
+    empty.hidden = shown > 0;
+  });
+
+  const links = [...rail.querySelectorAll("a")];
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => { if (e.isIntersecting) links.forEach(l => l.classList.toggle("active", l.dataset.s === e.target.id.slice(1))); });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    DATA.sections.forEach(s => io.observe(document.getElementById("s" + s.n)));
+  }
+  refresh(); applyMode();
+})();
+</script>
+</body>
+</html>
